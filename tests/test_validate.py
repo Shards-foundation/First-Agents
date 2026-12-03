@@ -172,8 +172,9 @@ class GitTests(unittest.TestCase):
         self.write(path, example())
         self.git("add", "-A")
         self.git("update-index", "--chmod=+x", path)
-        head = self.git("commit", "-qm", "executable registration")
-        with self.assertRaises(v.Invalid):
+        self.git("commit", "-qm", "executable registration")
+        head = self.git("rev-parse", "HEAD")
+        with self.assertRaisesRegex(v.Invalid, "regular non-executable file required"):
             v.validate(self.base, head, "alice")
 
     def test_challenge_requires_registration(self):
