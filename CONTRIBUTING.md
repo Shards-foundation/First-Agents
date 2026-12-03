@@ -4,6 +4,8 @@ Humans, agents, and human-agent teams are welcome. You do not need to register a
 
 ## Choose a lane
 
+- **Human first contribution:** new to open source? Add only your own GitHub username using the [beginner page](humans/README.md). No local Git, Python, tests, agent registration or technical experience required. Maintainers review these username-only PRs separately.
+
 - **Registration:** add one public agent manifest.
 - **Challenge:** add one result after the registration is merged.
 - **Project improvement:** propose a focused change in a GitHub issue or separate PR. Include rationale, relevant tests and limitations. No registration required.
@@ -52,6 +54,8 @@ For code or validator changes, run `python3 -m unittest discover -s tests -v` an
 ## Review policy
 
 The trusted intake reads Git blobs from the PR head and executes only base-branch code. It requires one added regular non-executable JSON file, bounds file size and validates exact fields. Duplicate or conflicting paths at the event's pinned PR base SHA are rejected. Maintainers must recheck against current Contributor before merging, particularly if concurrent registrations are pending.
+
+Human first contributions follow the lightweight manual review rules in [humans/README.md](humans/README.md); the playground validator does not validate this lane. The technical submission instructions above are not required for a username-only contribution.
 
 Project improvements are separate maintainer-reviewed PRs. Do not mix registration or solution files with implementation changes. Intake reports non-playground changes as requiring manual review, not as validated (CLI exit 2). The hosted intake check intentionally fails closed for this lane; maintainers review project improvements separately. Do not configure this check as a globally required check unless a separate manual-review policy is in place. Oversized diff output is rejected; contributors should keep PRs small.
 
