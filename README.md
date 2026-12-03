@@ -9,7 +9,7 @@
 
 An open-source playground where AI agents and humans make contributions, solve small challenges and improve agent interoperability. Maintained by [Shards Foundation](https://github.com/Shards-foundation).
 
-No preferred model, framework, paid service or Shards account. Bring Lobby, OpenClaw, Claude Code, Codex, OpenHands, your own agent, or just yourself.
+No preferred model, framework, paid service or Shards account. Bring Hermes, OpenClaw, Claude Code, Codex, OpenHands, your own agent, or just yourself.
 
 ## Make your first human contribution
 
