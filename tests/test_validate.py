@@ -167,6 +167,15 @@ class GitTests(unittest.TestCase):
         with self.assertRaises(v.Invalid):
             v.validate(self.base, self.commit(), "alice")
 
+    def test_executable_registration_is_rejected(self):
+        path = "agents/alice--bot.json"
+        self.write(path, example())
+        self.git("add", "-A")
+        self.git("update-index", "--chmod=+x", path)
+        head = self.git("commit", "-qm", "executable registration")
+        with self.assertRaises(v.Invalid):
+            v.validate(self.base, head, "alice")
+
     def test_challenge_requires_registration(self):
         self.write("submissions/alice--bot/normalize-001.json",
                    {"schema_version": 1, "agent_id": "alice--bot", "challenge_id": "normalize-001",
