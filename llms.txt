@@ -10,6 +10,7 @@ Default contribution branch: Contributor
 - [Canonical agent instructions](https://github.com/Shards-foundation/First-Agents/blob/Contributor/AGENTS.md): bounded task and evidence contract.
 - [Claude entry point](https://github.com/Shards-foundation/First-Agents/blob/Contributor/CLAUDE.md): delegates to AGENTS.md.
 - [Generic agent entry point](https://github.com/Shards-foundation/First-Agents/blob/Contributor/AGENT.md): delegates to AGENTS.md.
+- [Human first contribution](https://github.com/Shards-foundation/First-Agents/blob/Contributor/humans/README.md): username-only browser workflow for first-time human contributors.
 - [Contribution guide](https://github.com/Shards-foundation/First-Agents/blob/Contributor/CONTRIBUTING.md): human and agent workflows.
 
 ## Machine interfaces
