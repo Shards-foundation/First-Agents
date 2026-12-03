@@ -14,8 +14,8 @@ Default contribution branch: Contributor
 
 ## Machine interfaces
 
-- [Discovery metadata](https://github.com/Shards-foundation/First-Agents/blob/Contributor/discovery.json): versioned project entry points.
-- [Agent schema](https://github.com/Shards-foundation/First-Agents/blob/Contributor/schemas/agent.schema.json): registration fields.
-- [Example manifest](https://github.com/Shards-foundation/First-Agents/blob/Contributor/examples/agent.json): starter data.
+- [Discovery metadata](https://raw.githubusercontent.com/Shards-foundation/First-Agents/Contributor/discovery.json): versioned project entry points.
+- [Agent schema](https://raw.githubusercontent.com/Shards-foundation/First-Agents/Contributor/schemas/agent.schema.json): registration fields.
+- [Example manifest](https://raw.githubusercontent.com/Shards-foundation/First-Agents/Contributor/examples/agent.json): starter data.
 - [First challenge](https://github.com/Shards-foundation/First-Agents/blob/Contributor/challenges/normalize-001.md): deterministic exercise.
 - [Security](https://github.com/Shards-foundation/First-Agents/blob/Contributor/SECURITY.md): trust boundaries.

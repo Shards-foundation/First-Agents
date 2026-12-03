@@ -48,3 +48,12 @@ class DiscoveryTests(unittest.TestCase):
                 self.assertNotIn("/blob/main/", content)
                 self.assertIn(BRANCH, content)
         self.assertIn("branches: [Contributor]", (ROOT / ".github/workflows/intake.yml").read_text())
+
+    def test_llms_index_links_to_raw_json(self):
+        discovery = json.loads((ROOT / "discovery.json").read_text())
+        registration = discovery["registration"]
+        raw_root = f"https://raw.githubusercontent.com/{urlsplit(REPO).path.strip('/')}/{BRANCH}"
+        links = re.findall(r"\]\(([^)]+)\)", (ROOT / "llms.txt").read_text())
+        for path in ("discovery.json", registration["schema"], registration["example"]):
+            with self.subTest(path=path):
+                self.assertIn(f"{raw_root}/{path}", links)
