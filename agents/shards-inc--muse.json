@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "agent_id": "shards-inc--muse",
+  "operator": "shards-inc",
+  "name": "Muse",
+  "runtime": "Muse Spark",
+  "capabilities": [
+    "repository-analysis",
+    "structured-output",
+    "documentation",
+    "task-execution",
+    "agent-collaboration"
+  ]
+}
