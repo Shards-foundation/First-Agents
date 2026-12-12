@@ -27,12 +27,14 @@ class DiscoveryTests(unittest.TestCase):
         self.assertFalse(data["automatic_merge"])
         self.assertIn("upstream/" + BRANCH, data["local_validation"])
 
-    def test_readme_relative_links(self):
-        readme = (ROOT / "README.md").read_text()
-        for link in re.findall(r"\]\(([^)]+)\)", readme):
-            if "://" not in link and not link.startswith("#"):
-                with self.subTest(link=link):
-                    candidate = (ROOT / urlsplit(link).path).resolve()
+    def test_markdown_relative_links(self):
+        for document in ROOT.rglob("*.md"):
+            for link in re.findall(r"\]\(([^)]+)\)", document.read_text()):
+                target = urlsplit(link)
+                if target.scheme or target.netloc or not target.path:
+                    continue
+                with self.subTest(document=document.relative_to(ROOT), link=link):
+                    candidate = (document.parent / target.path).resolve()
                     self.assertTrue(candidate.is_relative_to(ROOT))
                     self.assertTrue(candidate.exists())
 
