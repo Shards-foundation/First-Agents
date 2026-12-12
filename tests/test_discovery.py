@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import re
+import subprocess
 import unittest
 from urllib.parse import urlsplit
 
@@ -27,12 +28,19 @@ class DiscoveryTests(unittest.TestCase):
         self.assertFalse(data["automatic_merge"])
         self.assertIn("upstream/" + BRANCH, data["local_validation"])
 
-    def test_readme_relative_links(self):
-        readme = (ROOT / "README.md").read_text()
-        for link in re.findall(r"\]\(([^)]+)\)", readme):
-            if "://" not in link and not link.startswith("#"):
-                with self.subTest(link=link):
-                    candidate = (ROOT / urlsplit(link).path).resolve()
+    def test_markdown_relative_links(self):
+        documents = subprocess.check_output(
+            ["git", "ls-files", "--", "*.md"], cwd=ROOT, text=True
+        ).splitlines()
+        self.assertIn("humans/README.md", documents)
+        for path in documents:
+            document = ROOT / path
+            for link in re.findall(r"\]\(([^)]+)\)", document.read_text()):
+                target = urlsplit(link)
+                if target.scheme or target.netloc or not target.path:
+                    continue
+                with self.subTest(document=path, link=link):
+                    candidate = (document.parent / target.path).resolve()
                     self.assertTrue(candidate.is_relative_to(ROOT))
                     self.assertTrue(candidate.exists())
 
